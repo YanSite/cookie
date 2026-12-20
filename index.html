@@ -12,8 +12,15 @@ x-dc{display:none}
 #cover img{position:absolute;left:50%;top:50%;width:max(100vmin,min(130vw,62vh));height:max(100vmin,min(130vw,62vh));object-fit:contain;filter:drop-shadow(0 4vmin 5vmin rgba(40,16,4,.45));transform:translate(-50%,-50%) translate(21vw,4vh) scale(.9)}
 @media (max-aspect-ratio:4/5){#cover b{transform:translate(-50%,-50%) translate(-8vw,-28vh)}#cover img{transform:translate(-50%,-50%) translate(6vw,16vh)}}
 @media (prefers-reduced-motion:reduce){#cover{transition:none}}
-concept-card{--cc-font:'Geologica',system-ui,sans-serif}
-@media (min-aspect-ratio:4/5){concept-card{--cc-bottom:auto;--cc-top:clamp(2px,calc(2.6vw - 16px),20px);--cc-left:calc(clamp(20px,3.2vw,48px) + 132px)}}</style>
+concept-card{--cc-font:'Geologica',system-ui,sans-serif;--cc-bottom:auto;--cc-top:clamp(2px,calc(2.6vw - 16px),20px);--cc-left:calc(clamp(20px,3.2vw,48px) + 124px)}
+/* Место рядом с названием пекарни свободно на внутренних кадрах.
+   На обложке и в финале оставляем верх крупному заголовку. */
+@media (max-aspect-ratio:4/5){
+  html:not(.with-brand) concept-card{--cc-left:max(12px,env(safe-area-inset-left));--cc-top:auto;--cc-bottom:max(8px,env(safe-area-inset-bottom))}
+  html.with-brand concept-card{--cc-left:calc(clamp(20px,3.2vw,48px) + 108px);--cc-top:max(3px,env(safe-area-inset-top))}
+}
+@media (max-height:480px) and (min-width:560px){concept-card{--cc-left:48vw}}
+</style>
 <link rel="preload" href="img/v5-hero.webp" as="image" fetchpriority="high">
 <style>
 /* Шрифты сайта — локальные копии Google Fonts (лицензия OFL), кириллица и латиница.
@@ -57,10 +64,10 @@ concept-card{--cc-font:'Geologica',system-ui,sans-serif}
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://yansite.github.io/cookie/">
+<meta property="og:url" content="https://cookie.pokaz.site/">
 <meta property="og:title" content="Мега Куки — Концепт сайта пекарни">
 <meta property="og:description" content="Концепт сайта пекарни. Печенье ломается на экране, и видно начинку. Сделала команда «Есть что показать».">
-<meta property="og:image" content="https://yansite.github.io/cookie/og.jpg">
+<meta property="og:image" content="https://cookie.pokaz.site/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -68,8 +75,220 @@ concept-card{--cc-font:'Geologica',system-ui,sans-serif}
 <link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
+<!-- boot:start -->
+<style>
+  #boot {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    outline: none;
+    text-align: center;
+    overscroll-behavior: contain;
+    touch-action: pinch-zoom;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 14px/1.4 var(--face);
+    z-index: 2147483647;
+  }
+  #boot[open] {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 24px;
+  }
+  #boot::backdrop {
+    background: transparent;
+  }
+  #boot .signature {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-size: clamp(42px, 8vmin, 76px);
+  }
+  #boot svg {
+    display: block;
+    width: min(34vw, 16vh, 138px);
+    height: auto;
+    overflow: visible;
+  }
+  #boot .note {
+    font: 400 14px/1.4 var(--face);
+    letter-spacing: 0.015em;
+  }
+  #boot .note span {
+    opacity: 0.82;
+  }
+  #boot button {
+    margin: 4px 6px 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: inherit;
+    font: inherit;
+    padding: 10px;
+  }
+  #boot button:focus-visible {
+    outline: 2px solid currentColor;
+  }
+  #boot [hidden] {
+    display: none;
+  }
+  #boot.preview {
+    background: transparent;
+    pointer-events: none;
+    z-index: 10;
+    align-content: end;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  #boot.preview .signature {
+    display: none;
+  }
+  #boot.preview .note {
+    background: var(--paper);
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+  #boot.preview button {
+    pointer-events: auto;
+  }
+  #boot.preview ~ #cover:not(.done) {
+    pointer-events: auto;
+  }
+  #boot.preview ~ :is(x-dc, #dc-root) {
+    interactivity: inert;
+  }
+  #boot:not([open]) {
+    display: none;
+  }
+  #boot{--paper:#50230e;--ink:#fff4e6;--face:Geologica,Arial,sans-serif;background:radial-gradient(ellipse at 52% 43%,#c06a28,#79340f 72%,#50230e)}
+#boot .signature{position:relative;font-size:clamp(64px,14vmin,132px);font-weight:500;line-height:.84;letter-spacing:-.055em;transform:translateX(-.14em)}
+#boot svg{position:absolute;right:-.62em;top:-.53em;width:1.04em;transform:rotate(12deg);animation:crumb 2.1s ease-in-out infinite;filter:drop-shadow(0 6px 7px #491d0b66)}
+@keyframes crumb{50%{transform:translateY(-8%) rotate(-6deg)}}
+  @media (prefers-reduced-motion: reduce) {
+    #boot * {
+      animation: none !important;
+    }
+  }
+</style>
+<dialog id="boot" aria-labelledby="boot-title">
+  <div class="signature">
+    <svg aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#ffc16c" stroke="#663217" stroke-width="3" d="M66 10A50 50 0 1 0 109 63Q91 67 90 49Q70 52 73 33Q59 30 66 10Z"/>
+<g fill="#592913"><path d="M31 34l11 -6 6 10-10 8zM53 63l3-14 15 3-4 12zM74 81l9-10 8 8-8 9zM22 70l10-6 7 11-13 6z"/><circle cx="55" cy="91" r="5"/><circle cx="97" cy="18" r="5"/></g>
+<path fill="#ffc16c" d="M78 11l5-8 8 7-6 8zM100 40l6-9 10 5-6 11z"/></svg>
+    <div id="boot-title">МЕГА<br>КУКИ</div>
+  </div>
+  <div class="note">
+    <span role="status">Загрузка…</span>
+    <div hidden>
+      <button type="button">Обновить</button><button type="button" hidden>Продолжить</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  window.firstFrame = (() => {
+    const screen = document.getElementById("boot");
+    const message = screen.querySelector("[role=status]");
+    const actions = message.nextElementSibling;
+    const [retry, skip] = actions.children;
+    if (screen.showModal) screen.showModal();
+    else screen.setAttribute("open", "");
+    screen.oncancel = (e) => e.preventDefault();
+    // Сцены слушают жесты даже на window. До первого кадра не даём им сменить главу.
+    const events = ["wheel", "touchstart", "touchmove", "touchend", "keydown"];
+    const guard = (e) => {
+      if (e.target.closest?.("concept-card")) return;
+      e.stopImmediatePropagation();
+      if (e.type === "wheel") e.preventDefault();
+    };
+    events.forEach((type) => addEventListener(type, guard, { capture: true, passive: false }));
+    retry.onclick = () => location.reload();
+    const slow = setTimeout(() => {
+      message.textContent = "Загрузка идёт дольше обычного";
+      actions.hidden = false;
+    }, 12000);
+    let closing = false;
+    function failed() {
+      if (closing) return;
+      clearTimeout(slow);
+      message.textContent = "Не удалось загрузить страницу целиком";
+      actions.hidden = false;
+    }
+    function ready() {
+      if (closing) return;
+      closing = true;
+      clearTimeout(slow);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const close = () => {
+            events.forEach((type) => removeEventListener(type, guard, true));
+            screen.close?.();
+            screen.remove();
+            document.querySelector("[data-keys], #scroller")?.focus({ preventScroll: true });
+          };
+          if (!screen.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)
+            return close();
+          screen.animate([{ opacity: 1 }, { opacity: 0 }], 280).onfinish = close;
+        }),
+      );
+    }
+    async function decode(img) {
+      if (!img.complete)
+        await new Promise((resolve) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      if (img.naturalWidth) await img.decode?.().catch(() => {});
+      else img.style.visibility = "hidden";
+    }
+    // Обложка доступна до запуска 3D. Снимаем модальность, оставляя защиту от перелистывания.
+    async function preview(img) {
+      await decode(img);
+      if (closing || !img.naturalWidth) return;
+      screen.classList.add("preview");
+      if (screen.close) {
+        screen.close();
+        screen.show();
+      }
+      img.closest("#cover").removeAttribute("aria-hidden");
+      if (actions.hidden) message.textContent = "Загружаем анимацию…";
+    }
+    // «Продолжить» запускает тот же сценарий, даже если сеть зависла во время decode().
+    async function image(img, prepare) {
+      if (closing) return;
+      skip.hidden = false;
+      const requested = new Promise((resolve) => {
+        skip.onclick = () => resolve(true);
+      });
+      const manual = await Promise.race([decode(img), requested]);
+      if (closing || (!img.isConnected && img.parentNode)) return;
+      if (!manual && !img.naturalWidth) {
+        failed();
+        await requested;
+      }
+      if (prepare) {
+        clearTimeout(slow);
+        await Promise.race([prepare({ message, actions, retry, skip }), requested]);
+      }
+      ready();
+    }
+    return { image, preview, ready, failed };
+  })();
+</script>
+<!-- boot:end -->
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#C9772F"/><circle cx="50" cy="50" r="20" fill="#4A2410"/></svg></template>
 <div id="cover" aria-hidden="true"><b><span>МЕГА</span><span>КУКИ</span><span style="display:flex;align-items:center;gap:14px;margin-top:clamp(18px,3vh,32px);font-weight:400;font-size:clamp(10px,0.8vw,12px);line-height:1;letter-spacing:0.22em"><span style="width:32px;height:1px;background:currentColor"></span>ШОКОЛАД, КЛУБНИКА, ФИСТАШКА</span></b><img src="img/v5-hero.webp" alt=""></div>
+<script>firstFrame.preview(document.querySelector('#cover img'));</script>
 <x-dc>
 <helmet>
 <style>
@@ -290,7 +509,6 @@ class Component extends DCLogic {
     // Картинки сцен подставляются за два кадра до показа; видео стартуют с первым действием посетителя.
     this.warm = () => { if (!this._warm) return; root.querySelectorAll('img[data-src]').forEach(im => { if (+im.dataset.at <= this.beat + 2) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }); };
     const heroIm = new Image(); heroIm.onload = heroIm.onerror = afterHero; heroIm.src = 'img/v5-hero.webp';
-    this.heroT = setTimeout(afterHero, 4000);
     this.beat = 0; this.anim = null; this.lastWheel = 0; this.armed = true; this.acc = 0;
     document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
     // Меню целиком помещается в экран и не прокручивается: жест сразу листает кадр.
@@ -330,7 +548,8 @@ class Component extends DCLogic {
     addEventListener('keydown', this.onKey);
     this.last = performance.now(); this.loop = this.loop.bind(this); this.raf = requestAnimationFrame(this.loop);
     // Сцена готова: статичная обложка первого кадра гаснет.
-    requestAnimationFrame(() => requestAnimationFrame(() => { const c = document.getElementById('cover'); if (c) c.classList.add('done'); }));
+    const cover = document.getElementById('cover');
+    firstFrame.image(root.querySelector('[data-l="hero"] img')).then(() => cover.classList.add('done'));
   }
   componentWillUnmount() {
     cancelAnimationFrame(this.raf); clearInterval(this.vidT); ['touchstart', 'click', 'keydown', 'wheel'].forEach(e => removeEventListener(e, this.unlock)); document.removeEventListener('visibilitychange', this.onVis); removeEventListener('pointermove', this.onMove); removeEventListener('resize', this.onResize);
@@ -514,6 +733,8 @@ class Component extends DCLogic {
 
   updateHud(p, sel) {
     const root = this.rootRef.current, sm = this.sm;
+    const brand = p >= 0.14 && p < 0.87;
+    if (brand !== this._hasBrand) { this._hasBrand = brand; document.documentElement.classList.toggle('with-brand', brand); }
     const ink = (p > 0.775 && p < 0.885) ? '#1A0D06' : '#FFF4E6';
     if (ink !== this._ink) { this._ink = ink; root.style.setProperty('--ink', ink); root.style.setProperty('--ink-halo', ink === '#FFF4E6' ? 'rgba(26, 13, 6, 0.8)' : 'rgba(255, 244, 230, 0.75)'); }
     if (this.prog) this.prog.style.transform = `scaleX(${p.toFixed(4)})`;
@@ -564,13 +785,13 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script>
-// Сборка страницы (support.js и React) — после загрузки и первого кадра: первый экран в разметке (#cover) ни от чего из этого не зависит.
-(() => {
-  const late = () => requestAnimationFrame(() => setTimeout(() => { const s = document.createElement('script'); s.src = './support.js'; document.head.appendChild(s); }, 0));
-  if (document.readyState === 'complete') late(); else addEventListener('load', late, { once: true });
-})();
-</script>
-<script src="concept-card.js?v=d0dbf4ab" defer data-category="пекарня" data-tone="dark" data-position="bl" data-order='a[href="#"]:not([target])' data-plain='a[href="#"][target]'></script>
+<!-- Шрифты и остальные изображения не задерживают запуск. -->
+<script defer src="support.js" onerror="firstFrame.failed()"></script>
+<noscript><aside style="position:fixed;inset:auto 0 0;z-index:2147483647;max-height:90vh;overflow:auto;background:white;color:black;padding:18px;font:15px/1.5 system-ui">Демонстрационный сайт. Заказы и оплата недоступны.<br><strong>Владелец сайта — ООО «Интеллектуальные системы»</strong>
+<p>601657, Владимирская область, Александровский муниципальный округ, тер. СНТ Коттеджный поселок Наумово, д. 109</p>
+<p>Для обращений и заявлений правообладателей<br><a href="mailto:delta.msk@list.ru">delta.msk@list.ru</a></p><nav><a href="./pokaz-privacy.html#policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a><br>
+<a href="./pokaz-privacy.html#cookies" target="_blank" rel="noopener noreferrer">Cookie</a><br>
+<a href="./pokaz-privacy.html#legal" target="_blank" rel="noopener noreferrer">Сведения об организации</a><br></nav></aside></noscript>
+<script src="concept-card.js?v=47b2d3ba" defer data-category="пекарня" data-tone="dark" data-position="bl" data-order='a[href="#"]:not([target])' data-plain='a[href="#"][target]'></script>
 </body>
 </html>
